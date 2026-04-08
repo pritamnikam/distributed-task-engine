@@ -1,0 +1,22 @@
+[project]
+name = "distributed-task-engine"
+version = "0.1.0"
+description = "Scalable task engine with Outbox pattern and K8s Job orchestration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "sqlalchemy[asyncio]>=2.0.25",
+    "psycopg2-binary>=2.9.9",
+    "celery[redis]>=5.3.6",
+    "confluent-kafka>=2.3.0",
+    "kubernetes>=29.0.0",
+    "pydantic-settings>=2.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.26.0",
+]
