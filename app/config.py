@@ -1,19 +1,22 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
+    # Core Application Settings
     DATABASE_URL: str
     CELERY_BROKER_URL: str
     KAFKA_BOOTSTRAP_SERVERS: str
     K8S_NAMESPACE: str = "default"
-    EXECUTOR_IMAGE: str = "alpine:latest"
+    EXECUTOR_IMAGE: str = "alpine:3.19" # Fixed version is better for stability
     
-    # Adding these to satisfy the validator, even if we don't use them directly
-    POSTGRES_USER: str | None = None
-    POSTGRES_PASSWORD: str | None = None
-    POSTGRES_DB: str | None = None
-    PGADMIN_DEFAULT_EMAIL: str | None = None
-    PGADMIN_DEFAULT_PASSWORD: str | None = None
+    # Optional: If you want to use the result backend we discussed earlier
+    CELERY_RESULT_BACKEND: str = "redis://redis:6379/0"
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding='utf-8')
+    # Pydantic Configuration
+    model_config = SettingsConfigDict(
+        env_file=".env", 
+        env_file_encoding='utf-8',
+        # It allows KUBECONFIG and other system vars to exist without crashing the app
+        extra="ignore" 
+    )
 
 settings = Settings()

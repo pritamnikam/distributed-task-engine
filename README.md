@@ -6,8 +6,6 @@ A production-ready, distributed task engine designed for reliability and scale. 
 
 This project implements the **Transactional Outbox Pattern**. This ensures atomicity between the primary application database and the message broker, preventing data loss if the network or broker (Kafka) is unavailable during a request.
 
-
-
 ### Workflow
 1.  **API (FastAPI)**: Receives task requests and writes to both the `tasks` and `outbox` tables in a single PostgreSQL transaction.
 2.  **Relay**: Polls the outbox table and publishes events to **Kafka**, marking them as processed only after a successful ack.
@@ -63,7 +61,7 @@ docker-compose exec kafka kafka-topics --create --topic task_topic --bootstrap-s
 - Watch the logs:
 ```Bash
 # Follow the api, relay, worker, and consumer.
-docker-compose logs -f api relay worker consumer
+docker-compose logs -f api relay worker consumer watcher
 ```
 - Check Kubernetes for your spawned job:
 ```Bash

@@ -93,6 +93,18 @@ services:
       - redis
       - worker
 
+  watcher:
+    build: .
+    command: python -m app.watcher
+    volumes:
+      - ~/.kube:/root/.kube:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy  # Waits for the healthcheck to pass
+
   # --- Monitoring ---
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
